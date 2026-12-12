@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+  namespace 'ph.cubepuluan'
+  compileSdk 34
+  defaultConfig { applicationId 'ph.cubepuluan'; minSdk 24; targetSdk 34
+    versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()); versionName '1.0.2.1' }
+  signingConfigs { game { storeFile file('release.p12'); storeType 'pkcs12'; storePassword 'cubepuluan'; keyAlias 'cube'; keyPassword 'cubepuluan' } }
+  buildTypes { debug { signingConfig signingConfigs.game } }
+}
